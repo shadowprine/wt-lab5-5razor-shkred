@@ -1,0 +1,28 @@
+@page
+@model WtLab5Music.Razor.Pages.Tracks.CreateModel
+@{
+    ViewData["Title"] = "Добавить трек";
+}
+<div class="form-page-heading mb-4">
+    <div class="eyebrow text-purple">НОВАЯ ЗАПИСЬ</div>
+    <h1 class="page-title">Добавить трек</h1>
+    <p class="text-secondary mb-0">Заполните информацию, чтобы добавить запись в музыкальную медиатеку.</p>
+</div>
+<div class="row justify-content-center"><div class="col-12 col-xl-9"><div class="form-card card border-0 shadow-sm rounded-4"><div class="card-body p-4 p-lg-5">
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+        <div class="row g-3">
+            <div class="col-12"><label asp-for="Input.Title" class="form-label"></label><input asp-for="Input.Title" class="form-control form-control-lg" placeholder="Например, Midnight Walk" /><span asp-validation-for="Input.Title" class="text-danger small"></span></div>
+            <div class="col-md-6"><label asp-for="Input.ArtistName" class="form-label"></label><input asp-for="Input.ArtistName" class="form-control" /><span asp-validation-for="Input.ArtistName" class="text-danger small"></span></div>
+            <div class="col-md-6"><label asp-for="Input.AlbumTitle" class="form-label"></label><input asp-for="Input.AlbumTitle" class="form-control" /><span asp-validation-for="Input.AlbumTitle" class="text-danger small"></span></div>
+            <div class="col-md-6"><label asp-for="Input.Genre" class="form-label"></label><input asp-for="Input.Genre" class="form-control" placeholder="Pop, Rock, Electronic..." /><span asp-validation-for="Input.Genre" class="text-danger small"></span></div>
+            <div class="col-md-6"><label asp-for="Input.TrackType" class="form-label"></label><select asp-for="Input.TrackType" asp-items="Model.TrackTypes" class="form-select"></select><span asp-validation-for="Input.TrackType" class="text-danger small"></span></div>
+            <div class="col-md-4"><label asp-for="Input.DurationSeconds" class="form-label"></label><input asp-for="Input.DurationSeconds" class="form-control" type="number" min="1" max="3600" /><span asp-validation-for="Input.DurationSeconds" class="text-danger small"></span></div>
+            <div class="col-md-4"><label asp-for="Input.ReleaseYear" class="form-label"></label><input asp-for="Input.ReleaseYear" class="form-control" type="number" min="1950" max="2100" /><span asp-validation-for="Input.ReleaseYear" class="text-danger small"></span></div>
+            <div class="col-md-4"><label asp-for="Input.CoverImage" class="form-label"></label><select asp-for="Input.CoverImage" asp-items="Model.CoverOptions" class="form-select"></select><span asp-validation-for="Input.CoverImage" class="text-danger small"></span></div>
+            <div class="col-12"><div class="form-check form-switch"><input asp-for="Input.IsAvailable" class="form-check-input" /><label asp-for="Input.IsAvailable" class="form-check-label"></label></div></div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mt-4"><button type="submit" class="btn btn-primary rounded-pill px-4"><i class="bi bi-check2 me-2"></i>Сохранить трек</button><a asp-page="./Index" class="btn btn-light rounded-pill px-4">Назад к списку</a></div>
+    </form>
+</div></div></div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,12 @@
+@page
+@model WtLab5Music.Razor.Pages.Tracks.DetailsModel
+@{
+    ViewData["Title"] = Model.Track!.Title;
+}
+<div class="mb-3"><a asp-page="./Index" class="back-link"><i class="bi bi-arrow-left me-2"></i>Назад к медиатеке</a></div>
+<div class="details-card card"><div class="card-body p-4">
+        <div class="d-flex flex-wrap gap-2 mb-3"><span class="badge text-bg-light border">@Model.Track!.Genre</span><span class="badge text-bg-light border">@Model.Track.TrackType</span><span class="badge @(Model.Track.IsAvailable ? "text-bg-success" : "text-bg-secondary")">@Model.Track.AvailabilityText</span></div>
+        <h1 class="details-title mt-2">@Model.Track.Title</h1><p class="details-artist">@Model.Track.ArtistName</p><div class="details-divider"></div>
+        <dl class="details-list"><div><dt>Альбом</dt><dd>@Model.Track.AlbumTitle</dd></div><div><dt>Жанр</dt><dd>@Model.Track.Genre</dd></div><div><dt>Год выпуска</dt><dd>@Model.Track.ReleaseYear</dd></div><div><dt>Длительность</dt><dd>@Model.Track.DurationText (@Model.Track.DurationSeconds сек.)</dd></div><div><dt>ID записи</dt><dd>#@Model.Track.Id</dd></div></dl>
+        <div class="d-flex flex-wrap gap-2 mt-4"><a asp-page="./Edit" asp-route-id="@Model.Track.Id" class="btn btn-dark">Редактировать</a><a asp-page="./Delete" asp-route-id="@Model.Track.Id" class="btn btn-outline-danger">Удалить</a></div>
+</div></div>

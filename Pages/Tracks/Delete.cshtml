@@ -1,0 +1,12 @@
+@page
+@model WtLab5Music.Razor.Pages.Tracks.DeleteModel
+@{
+    ViewData["Title"] = "Удалить трек";
+}
+<div class="row justify-content-center"><div class="col-12 col-lg-8"><div class="delete-card card border-0 shadow-sm rounded-4 overflow-hidden"><div class="card-body p-4 p-lg-5 text-center">
+    <div class="delete-icon mx-auto mb-3"><i class="bi bi-trash3"></i></div>
+    <h1 class="h2 mt-2">Удалить этот трек?</h1>
+    <h2 class="h4 mb-1">@Model.Track!.Title</h2><p class="text-secondary">@Model.Track.ArtistName · @Model.Track.AlbumTitle</p>
+    <p class="text-secondary">Запись будет удалена из текущей медиатеки. Это действие нельзя отменить.</p>
+    <form method="post" class="d-flex justify-content-center flex-wrap gap-2 mt-4"><input type="hidden" asp-for="Id" /><button type="submit" class="btn btn-danger rounded-pill px-4">Да, удалить</button><a asp-page="./Details" asp-route-id="@Model.Id" class="btn btn-light rounded-pill px-4">Отмена</a></form>
+</div></div></div></div>
