@@ -4,8 +4,8 @@
     ViewData["Title"] = "Медиатека";
 }
 <div class="catalog-top d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
-    <div><h1 class="page-title mb-2">Музыкальная медиатека</h1><p class="text-secondary mb-0">Все записи в одном каталоге.</p></div>
-    <a asp-page="./Create" class="btn btn-dark">Добавить трек</a>
+    <div><div class="eyebrow text-purple">КОЛЛЕКЦИЯ</div><h1 class="page-title mb-2">Музыкальная медиатека</h1><p class="text-secondary mb-0">Все ваши любимые записи — в одном каталоге.</p></div>
+    <a asp-page="./Create" class="btn btn-primary rounded-pill px-4"><i class="bi bi-plus-lg me-2"></i>Добавить трек</a>
 </div>
 <div class="catalog-toolbar card border-0 shadow-sm rounded-4 p-3 p-lg-4 mb-4">
     <form method="get" class="row g-2 align-items-center">
@@ -18,17 +18,21 @@
 </div>
 @if (Model.Tracks.Count == 0)
 {
-    <div class="empty-state text-center rounded-4 p-5"><i class="bi bi-music-note-list display-4 text-secondary"></i><h2 class="h4 mt-3">Ничего не найдено</h2><p class="text-secondary">Измените запрос или сбросьте фильтр.</p><a asp-page="./Index" class="btn btn-outline-primary rounded-pill">Показать все треки</a></div>
+    <div class="empty-state text-center rounded-4 p-5"><i class="bi bi-music-note-list display-4 text-secondary"></i><h2 class="h4 mt-3">Ничего не найдено</h2><p class="text-secondary">Измените поисковый запрос или сбросьте фильтр.</p><a asp-page="./Index" class="btn btn-outline-primary rounded-pill">Показать все треки</a></div>
 }
 else
 {
     <div class="row g-3 g-xl-4">
     @foreach (Track track in Model.Tracks)
     {
-        <div class="col-12 col-md-6 col-xl-4"><article class="track-card card h-100">
-            <div class="card-body d-flex flex-column p-3"><div class="d-flex justify-content-between align-items-center mb-2"><span class="track-icon"><i class="bi bi-music-note"></i></span><span class="small text-secondary">@track.ReleaseYear</span></div><h2 class="track-title">@track.Title</h2><p class="track-artist mb-1">@track.ArtistName</p><p class="track-album mb-2">@track.AlbumTitle, @track.TrackType</p><p class="small text-secondary mb-3">@track.Genre, @track.DurationText, @(track.IsAvailable ? "доступен" : "недоступен")</p>
-                <div class="mt-auto d-flex gap-2"><a asp-page="./Details" asp-route-id="@track.Id" class="btn btn-dark btn-sm flex-grow-1">Подробнее</a><a asp-page="./Edit" asp-route-id="@track.Id" class="btn btn-outline-secondary btn-sm">Изменить</a><a asp-page="./Delete" asp-route-id="@track.Id" class="btn btn-outline-danger btn-sm">Удалить</a></div>
-            </div></article></div>
+        <div class="col-12 col-md-6 col-xl-4"><article class="track-card card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="track-cover-wrap"><img src="@track.CoverImage" class="track-cover" alt="Обложка @track.AlbumTitle" /><span class="cover-duration">@track.DurationText</span><span class="cover-status @(track.IsAvailable ? "available" : "unavailable")">@(track.IsAvailable ? "В каталоге" : "Скрыт")</span></div>
+            <div class="card-body d-flex flex-column p-3 p-lg-4">
+                <div class="d-flex justify-content-between align-items-center mb-2"><span class="genre-pill">@track.Genre</span><span class="small text-secondary">@track.ReleaseYear</span></div>
+                <h2 class="track-title">@track.Title</h2><p class="track-artist mb-1">@track.ArtistName</p><p class="track-album mb-3"><i class="bi bi-disc me-1"></i>@track.AlbumTitle · @track.TrackType</p>
+                <div class="mt-auto d-flex gap-2"><a asp-page="./Details" asp-route-id="@track.Id" class="btn btn-primary btn-sm rounded-pill flex-grow-1">Подробнее</a><a asp-page="./Edit" asp-route-id="@track.Id" class="btn btn-light btn-sm rounded-pill" title="Редактировать"><i class="bi bi-pencil"></i></a><a asp-page="./Delete" asp-route-id="@track.Id" class="btn btn-light btn-sm rounded-pill text-danger" title="Удалить"><i class="bi bi-trash3"></i></a></div>
+            </div>
+        </article></div>
     }
     </div>
 }
