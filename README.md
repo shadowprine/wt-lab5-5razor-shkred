@@ -62,4 +62,4 @@ Render: Web Service, Runtime Docker, ветка `main`. Приложение у�
 
 GitHub: https://github.com/shadowprine/wt-lab5-5razor-shkred
 
-Render URL: будет добавлен после фактической публикации.
+Render URL: https://wt-lab5-5razor-shkred.onrender.com
